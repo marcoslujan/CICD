@@ -35,18 +35,23 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
-      - name: Descargar el código
+      - name: Descargar el codigo
         uses: actions/checkout@v4
+
       - name: Preparar Node
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+
       - name: Instalar dependencias
         run: npm ci
+
       - name: Ejecutar pruebas de integración
         run: npm run test:integration
+
       - name: Generar informe de cobertura
         run: npm run coverage
 
