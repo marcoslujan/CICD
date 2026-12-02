@@ -30,3 +30,33 @@ jobs:
         run: npm run format:check
       - name: Ejecutar tests
         run: npm run test:unit
+
+  integration:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Ejecutar pruebas de integración
+        run: npm run test:integration
+      - name: Generar informe de cobertura
+        run: npm run coverage
+
+      - name: Guardar informe de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: warn
+      # TODO: ejecutar npm run coverage
+      # TODO: guardar coverage/ usando actions/upload-artifact@v4
+      # TODO: que el artefacto se guarde incluso si las pruebas fallan
