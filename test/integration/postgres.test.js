@@ -13,7 +13,7 @@ test('la API de datos funciona con PostgreSQL real', { timeout: 120000 }, async 
   const repo = postgresRepository(url);
   try {
     await repo.init();
-    const service = createService(repo);
+    const service =  createService(repo);
     const created = await service.create({ title: 'Integración SQL' });
     assert.equal(created.done, false);
     assert.ok((await service.list()).some((t) => t.id === created.id));
